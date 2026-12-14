@@ -1,0 +1,451 @@
+.history {
+  --rail: 68px;
+  --ruby: #902519;
+  --measure: min(86%, 1160px);
+}
+.historyCover {
+  position: relative;
+  background: #ffefd0 url(/paloh-estate.webp) center center/cover no-repeat;
+  isolation: isolate;
+  overflow: hidden;
+}
+.historyCover:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    #fff2dbad 0%,
+    #fff2db6b 34%,
+    transparent 64%
+  );
+}
+.historyCover .wrap {
+  min-height: clamp(485px, 40vw, 780px);
+  display: flex;
+  align-items: center;
+}
+.historyLead {
+  width: 48%;
+  padding: 54px 0 55px 2%;
+}
+.historyOverline {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--ruby);
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.historyOverline i {
+  height: 1px;
+  width: 42px;
+  background: currentColor;
+  opacity: 0.65;
+}
+.history h1 {
+  display: block;
+  white-space: normal;
+  font: 540 clamp(3.6rem, 5.6vw, 6.8rem) / 1.02 var(--serif);
+  -webkit-text-stroke: 0;
+  letter-spacing: -0.05em;
+  color: #392317;
+  margin: 21px 0 20px -0.035em;
+}
+.historyLead p {
+  font-size: clamp(1.04rem, 1.29vw, 1.38rem);
+  line-height: 1.65;
+  color: #483429;
+  max-width: 27em;
+  text-wrap: pretty;
+}
+.historyLead a {
+  margin-top: 28px;
+}
+.historyCover small {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  font-size: 0.72rem;
+  padding: 5px 13px;
+  color: #fffbf2;
+  background: #291d12a3;
+  border-radius: 6px 0 0;
+}
+.history .chapters {
+  position: sticky;
+  z-index: 5;
+  top: var(--header);
+  background: #fffaf1f7;
+  border-block: 1px solid var(--line);
+  backdrop-filter: blur(14px);
+}
+.chapters > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: var(--measure);
+  margin: auto;
+}
+.chapters a {
+  color: #69584c;
+  font-weight: 550;
+  text-align: center;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: var(--rail);
+  position: relative;
+}
+.chapters a span {
+  font: 520 1.2rem var(--serif);
+  color: #ab7943;
+  font-style: italic;
+}
+.chapters a:not(:last-child):after {
+  content: "";
+  width: 1px;
+  background: var(--line);
+  height: 20px;
+  right: 0;
+  position: absolute;
+}
+.chapters a[aria-current],
+.chapters a:hover {
+  color: var(--red);
+}
+.chapters a[aria-current]:before {
+  content: "";
+  position: absolute;
+  inset: auto 12% -1px 12%;
+  height: 3px;
+  background: var(--red);
+}
+.historyFlow {
+  width: var(--measure);
+  margin: auto;
+}
+.chapter {
+  padding: clamp(54px, 6.6vw, 104px) 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.history section,
+.history li,
+.history {
+  scroll-margin-top: calc(var(--header) + var(--rail) + 1px);
+}
+.chapter + .chapter {
+  border-top: 1px solid var(--line);
+}
+.chapter:nth-child(even) figure {
+  order: -1;
+}
+.chapter h2 {
+  font-size: clamp(2rem, 3.2vw, 3.2rem);
+  text-wrap: balance;
+  color: #352218;
+}
+.chapter p,
+.historyRecords p {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: 1.8;
+  color: #57473c;
+  text-wrap: pretty;
+  margin-top: 1em;
+}
+.chapter sup {
+  line-height: 0;
+  font-size: 0.7em;
+}
+.chapter sup a {
+  color: var(--ruby);
+  text-decoration: none;
+  padding: 3px;
+}
+.chapter sup a:hover {
+  text-decoration: underline;
+}
+.chapter figure {
+  margin: 0;
+  text-align: center;
+}
+.chapter figure img,
+.chapter video {
+  border-radius: 5px;
+  display: block;
+  width: 100%;
+  background: #f7eddb;
+}
+.chapter figcaption {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #79604d;
+}
+.chapter .portrait img {
+  width: 87%;
+  margin: auto;
+  border-radius: 50% 50% 3px 3px;
+  outline: 1px solid #ad7c44;
+  outline-offset: 6px;
+}
+.chapter .portrait figcaption {
+  margin-top: 20px;
+}
+.chapter video {
+  margin: auto;
+  width: min(100%, 325px);
+  aspect-ratio: 9/16;
+  object-fit: cover;
+}
+.chapter dl {
+  margin: 24px 0 0;
+  padding: 4px 0;
+  border-block: 1px solid var(--line);
+}
+.chapter dl > div {
+  padding: 12px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.chapter dt {
+  color: var(--ruby);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.chapter dd {
+  margin: 0;
+  font: 550 1.15rem/1.55 var(--serif);
+}
+.historyTour {
+  margin-top: 24px;
+  color: var(--ruby);
+  font-weight: 650;
+  text-align: left;
+  padding: 6px 0;
+  border-bottom: 1px solid #be8d77;
+}
+.historyTour:hover {
+  border-color: var(--ruby);
+}
+.historyRecords {
+  background: #faf0e2;
+  padding: clamp(46px, 5.8vw, 80px) 0;
+}
+.historyRecords > div {
+  width: var(--measure);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 9%;
+}
+.historyRecords p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #614d3d;
+}
+.historyRecords h2 {
+  margin-top: 12px;
+  font-size: 2.3rem;
+}
+.historyRecords ol {
+  margin: 0;
+  padding: 0 0 0 1.6em;
+}
+.historyRecords li {
+  padding: 12px 8px;
+  border-bottom: 1px solid #b698733f;
+}
+.historyRecords li::marker {
+  color: var(--ruby);
+  font: 600 1rem var(--serif);
+}
+.historyRecords li:target {
+  background: #f6e1bf;
+}
+.historyRecords li a {
+  text-decoration: none;
+  font-weight: 650;
+}
+.historyRecords li a:hover {
+  text-decoration: underline;
+}
+.historyRecords li svg {
+  vertical-align: middle;
+  color: var(--ruby);
+  margin-left: 5px;
+}
+.historyRecords li p {
+  font-size: 0.9rem;
+  margin: 0.25em 0;
+}
+.historyTop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ruby);
+  font-weight: 600;
+  font-size: 0.92rem;
+  text-decoration: none;
+  gap: 7px;
+  min-height: 68px;
+}
+.history:lang(zh) h1 {
+  font:
+    400 clamp(3rem, 5.35vw, 6.5rem) / 1.25 Brush,
+    serif;
+  letter-spacing: 0;
+}
+.history:lang(zh) h2 {
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+}
+.history:lang(zh) .chapter p {
+  line-height: 1.95;
+}
+@media (max-width: 1050px) {
+  .history {
+    --measure: 90%;
+  }
+  .historyLead {
+    width: 52%;
+    padding-left: 0;
+  }
+  .historyCover:before {
+    background: linear-gradient(
+      90deg,
+      #fff2dbe6 0%,
+      #fff2dbc7 38%,
+      transparent 70%
+    );
+  }
+  .chapter {
+    gap: 6%;
+  }
+}
+@media (max-width: 800px) {
+  .history {
+    --rail: 58px;
+  }
+  .historyLead {
+    width: 56%;
+  }
+  .history h1 {
+    font-size: clamp(2.65rem, 6.25vw, 3.5rem);
+  }
+  .historyOverline {
+    font-size: 0.71rem;
+  }
+  .chapters > div {
+    width: 100%;
+  }
+  .chapters a {
+    gap: 6px;
+    font-size: 0.87rem;
+  }
+  .chapter,
+  .historyRecords > div {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .historyFlow,
+  .historyRecords > div {
+    max-width: 590px;
+  }
+  .chapter:nth-child(even) figure {
+    order: 0;
+  }
+  .chapter .portrait img {
+    max-width: 352px;
+  }
+  .historyFilm video {
+    width: min(78%, 310px);
+  }
+}
+@media (max-width: 660px) {
+  .historyCover {
+    background: #fff0d2 url(/paloh-estate.webp) 76% bottom/auto min(66vw, 335px)
+      no-repeat;
+  }
+  .historyCover:before {
+    background: linear-gradient(
+      to bottom,
+      #fff0d2 calc(100% - min(66vw, 335px)),
+      transparent calc(100% - min(46vw, 235px))
+    );
+  }
+  .historyCover .wrap {
+    min-height: 0;
+  }
+  .historyLead {
+    width: 100%;
+    padding: 36px 0 min(62vw, 316px);
+  }
+  .historyOverline {
+    font-size: 0.7rem;
+    gap: 10px;
+  }
+  .history h1 {
+    font-size: clamp(2.74rem, 10.6vw, 3.8rem);
+    margin: 14px 0;
+    line-height: 1.04;
+  }
+  .history:lang(zh) h1 {
+    font-size: 10.5vw;
+  }
+  .historyLead p {
+    font-size: 1rem;
+    line-height: 1.54;
+  }
+  .historyLead a {
+    margin-top: 18px;
+    min-height: 44px;
+    font-size: 0.94rem;
+    padding: 11px 19px;
+  }
+  .historyCover small {
+    font-size: 0.65rem;
+  }
+  .chapters a {
+    flex-direction: column;
+    gap: 1px;
+    font-size: clamp(0.66rem, 2.85vw, 0.87rem);
+    line-height: 1.2;
+  }
+  .chapters a span {
+    font-size: 0.97rem;
+  }
+  .history:lang(zh) .chapters a {
+    font-size: 0.88rem;
+  }
+  .chapter {
+    padding: 44px 0;
+  }
+  .chapter h2 {
+    font-size: 2.05rem;
+  }
+  .chapter .eyebrow {
+    font-size: 0.76rem;
+  }
+  .chapter p {
+    line-height: 1.72;
+  }
+  .chapter figcaption {
+    font-size: 0.79rem;
+  }
+  .historyTour {
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.history) {
+    scroll-behavior: smooth;
+  }
+}
